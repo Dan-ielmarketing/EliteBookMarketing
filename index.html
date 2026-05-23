@@ -1,0 +1,2212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daniel | Elite Book Marketing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Cinzel:wght@400;600;700;900&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #c9a84c;
+  --gold-light: #f0d080;
+  --gold-dark: #8a6a1f;
+  --black: #060608;
+  --dark: #0d0d12;
+  --dark2: #13131a;
+  --dark3: #1a1a24;
+  --white: #f5f0e8;
+  --white-dim: rgba(245,240,232,0.6);
+  --white-ghost: rgba(245,240,232,0.08);
+  --red-accent: #8b1a1a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CUSTOM CURSOR ── */
+#cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+  mix-blend-mode: difference;
+}
+#cursor-ring {
+  position: fixed;
+  width: 40px; height: 40px;
+  border: 1px solid rgba(201,168,76,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%,-50%);
+  transition: all 0.15s ease;
+}
+body:hover #cursor { opacity: 1; }
+
+/* ── LOADER ── */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--black);
+  z-index: 9999;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+#loader.hide { opacity: 0; visibility: hidden; }
+.loader-text {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  animation: pulseGold 1.5s ease-in-out infinite;
+}
+.loader-bar-wrap {
+  width: 200px; height: 1px;
+  background: rgba(201,168,76,0.2);
+  margin-top: 30px; overflow: hidden;
+}
+.loader-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+  animation: loadFill 2s ease-in-out forwards;
+  width: 0%;
+}
+@keyframes loadFill { to { width: 100%; } }
+@keyframes pulseGold {
+  0%,100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* ── PARTICLES CANVAS ── */
+#particleCanvas {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 24px 6vw;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: all 0.4s ease;
+}
+nav.scrolled {
+  background: rgba(6,6,8,0.92);
+  backdrop-filter: blur(20px);
+  padding: 16px 6vw;
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+.nav-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-decoration: none;
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-logo::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 10px var(--gold);
+}
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white-dim);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0; right: 0;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-cta {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--black);
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  padding: 10px 24px;
+  border: none;
+  cursor: none;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+  text-transform: uppercase;
+}
+.nav-cta::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.nav-cta:hover::before { opacity: 1; }
+.nav-cta span { position: relative; z-index: 1; }
+
+/* ── SECTION BASE ── */
+section {
+  position: relative; z-index: 1;
+  overflow: hidden;
+}
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 120px 6vw 80px;
+  position: relative;
+}
+.hero-bg-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridShift 20s linear infinite;
+}
+@keyframes gridShift {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(60px); }
+}
+.hero-radial {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(201,168,76,0.06) 0%, transparent 70%);
+  animation: radialPulse 4s ease-in-out infinite;
+}
+@keyframes radialPulse {
+  0%,100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+.hero-line-top {
+  position: absolute; top: 15%; left: 50%; transform: translateX(-50%);
+  width: 1px; height: 80px;
+  background: linear-gradient(transparent, var(--gold));
+  animation: lineGrow 1.5s ease-out 2.5s both;
+}
+@keyframes lineGrow {
+  from { height: 0; opacity: 0; }
+  to { height: 80px; opacity: 1; }
+}
+.hero-eyebrow {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease-out 0.5s forwards;
+}
+.hero-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(3rem, 9vw, 8rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease-out 0.7s forwards;
+}
+.hero-title .line1 {
+  display: block;
+  background: linear-gradient(135deg, var(--white) 30%, var(--gold-light) 70%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-title .line2 {
+  display: block;
+  font-style: italic;
+  font-size: 0.55em;
+  color: var(--gold);
+  -webkit-text-fill-color: var(--gold);
+  letter-spacing: 0.1em;
+  margin-top: 8px;
+}
+.hero-divider {
+  width: 120px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 28px auto;
+  opacity: 0;
+  animation: fadeUp 0.8s ease-out 0.9s forwards;
+}
+.hero-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--white-dim);
+  max-width: 600px;
+  margin: 0 auto 48px;
+  line-height: 1.6;
+  opacity: 0;
+  animation: fadeUp 0.8s ease-out 1.1s forwards;
+}
+.hero-btns {
+  display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s ease-out 1.3s forwards;
+}
+.btn-primary {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: linear-gradient(135deg, var(--gold), var(--gold-light), var(--gold));
+  background-size: 200% 200%;
+  padding: 16px 40px;
+  border: none;
+  cursor: none;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s;
+  animation: gradientShift 3s ease infinite;
+}
+@keyframes gradientShift {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.btn-primary::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(255,255,255,0.1);
+  transform: translateX(-100%) skewX(-20deg);
+  transition: transform 0.5s ease;
+}
+.btn-primary:hover::after { transform: translateX(200%) skewX(-20deg); }
+.btn-secondary {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: transparent;
+  padding: 15px 40px;
+  border: 1px solid rgba(201,168,76,0.4);
+  cursor: none;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s;
+}
+.btn-secondary::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(201,168,76,0.08);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.btn-secondary:hover { border-color: var(--gold); color: var(--gold-light); }
+.btn-secondary:hover::before { transform: scaleX(1); }
+.hero-scroll-hint {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  opacity: 0; animation: fadeIn 1s ease 2s forwards;
+}
+.hero-scroll-hint span {
+  font-size: 0.55rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: rgba(201,168,76,0.5);
+}
+.scroll-arrow {
+  width: 1px; height: 50px;
+  background: linear-gradient(var(--gold), transparent);
+  animation: scrollArrow 2s ease-in-out infinite;
+}
+@keyframes scrollArrow {
+  0%,100% { opacity: 0.3; transform: translateY(-10px); }
+  50% { opacity: 1; transform: translateY(10px); }
+}
+
+/* ── REVEAL ANIMATIONS ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-left { opacity: 0; transform: translateX(-60px); transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1); }
+.reveal-left.visible { opacity: 1; transform: none; }
+.reveal-right { opacity: 0; transform: translateX(60px); transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1); }
+.reveal-right.visible { opacity: 1; transform: none; }
+.reveal-scale { opacity: 0; transform: scale(0.8); transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1); }
+.reveal-scale.visible { opacity: 1; transform: none; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ── SECTION HEADER ── */
+.section-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-label::before {
+  content: '';
+  width: 30px; height: 1px;
+  background: var(--gold);
+  display: inline-block;
+}
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+.section-title .gold { color: var(--gold); }
+.section-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--white-dim);
+  line-height: 1.7;
+  max-width: 560px;
+}
+
+/* ── STATS BAND ── */
+#stats {
+  padding: 60px 6vw;
+  background: linear-gradient(135deg, var(--dark2), var(--dark3));
+  border-top: 1px solid rgba(201,168,76,0.15);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.stat-item {
+  text-align: center;
+  padding: 20px;
+  position: relative;
+  transition: transform 0.3s;
+}
+.stat-item:hover { transform: translateY(-5px); }
+.stat-item::after {
+  content: '';
+  position: absolute; right: 0; top: 20%; bottom: 20%;
+  width: 1px;
+  background: linear-gradient(transparent, rgba(201,168,76,0.3), transparent);
+}
+.stat-item:last-child::after { display: none; }
+.stat-number {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white-dim);
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+/* ── ABOUT ── */
+#about {
+  padding: 120px 6vw;
+  background: var(--dark);
+}
+.about-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.about-visual {
+  position: relative;
+}
+.about-frame {
+  position: relative;
+  padding: 40px;
+  background: var(--dark2);
+  border: 1px solid rgba(201,168,76,0.2);
+  overflow: hidden;
+}
+.about-frame::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 60%; height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.about-frame::after {
+  content: '';
+  position: absolute; bottom: 0; right: 0;
+  width: 60%; height: 2px;
+  background: linear-gradient(270deg, var(--gold), transparent);
+}
+.about-monogram {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(6rem, 12vw, 10rem);
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+  position: relative;
+  animation: float3D 6s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+@keyframes float3D {
+  0%,100% { transform: translateY(0) rotateY(0deg); }
+  25% { transform: translateY(-10px) rotateY(5deg); }
+  75% { transform: translateY(5px) rotateY(-5deg); }
+}
+.about-badge {
+  position: absolute; top: -15px; right: -15px;
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  font-family: 'Cinzel', serif;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: center;
+  color: var(--black);
+  animation: rotateBadge 10s linear infinite;
+  box-shadow: 0 0 30px rgba(201,168,76,0.3);
+}
+@keyframes rotateBadge {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.about-badge span { animation: rotateBadge 10s linear infinite reverse; display: block; }
+.about-content {}
+.about-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--white-dim);
+  margin-bottom: 20px;
+}
+.about-text strong { color: var(--gold); font-weight: 600; }
+.about-tags {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-top: 30px;
+}
+.tag {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: 6px 14px;
+  transition: all 0.3s;
+}
+.tag:hover {
+  background: rgba(201,168,76,0.1);
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+/* ── SERVICES ── */
+#services {
+  padding: 120px 6vw;
+  background: var(--black);
+}
+.services-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: rgba(201,168,76,0.1);
+}
+.service-card {
+  background: var(--dark);
+  padding: 50px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.16,1,0.3,1);
+  cursor: none;
+}
+.service-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 0;
+  background: linear-gradient(180deg, rgba(201,168,76,0.06), transparent);
+  transition: height 0.5s ease;
+}
+.service-card:hover::before { height: 100%; }
+.service-card::after {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 0; height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  transition: width 0.5s ease;
+}
+.service-card:hover::after { width: 100%; }
+.service-card:hover { transform: translateY(-4px); }
+.service-icon {
+  width: 56px; height: 56px;
+  border: 1px solid rgba(201,168,76,0.3);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 28px;
+  font-size: 1.5rem;
+  transition: all 0.4s;
+  position: relative;
+}
+.service-card:hover .service-icon {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.1);
+  transform: rotate(5deg) scale(1.1);
+  box-shadow: 0 0 20px rgba(201,168,76,0.2);
+}
+.service-num {
+  position: absolute; top: 16px; right: 20px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  color: rgba(201,168,76,0.3);
+  letter-spacing: 0.1em;
+}
+.service-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 14px;
+  transition: color 0.3s;
+}
+.service-card:hover .service-title { color: var(--gold); }
+.service-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: var(--white-dim);
+  line-height: 1.7;
+}
+.service-list {
+  list-style: none;
+  margin-top: 20px;
+}
+.service-list li {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: rgba(245,240,232,0.5);
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(201,168,76,0.08);
+  display: flex; align-items: center; gap: 8px;
+  transition: color 0.3s;
+}
+.service-card:hover .service-list li { color: var(--white-dim); }
+.service-list li::before { content: '◆'; font-size: 0.4rem; color: var(--gold); }
+
+/* ── PROCESS ── */
+#process {
+  padding: 120px 6vw;
+  background: var(--dark2);
+}
+.process-inner {
+  max-width: 1100px; margin: 0 auto;
+}
+.process-header { text-align: center; margin-bottom: 80px; }
+.process-steps {
+  position: relative;
+}
+.process-line {
+  position: absolute; left: 50%; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(var(--gold-dark), var(--gold), var(--gold-dark));
+  transform: translateX(-50%);
+  animation: lineGlow 3s ease-in-out infinite;
+}
+@keyframes lineGlow {
+  0%,100% { box-shadow: none; }
+  50% { box-shadow: 0 0 10px var(--gold), 0 0 20px rgba(201,168,76,0.3); }
+}
+.process-step {
+  display: grid;
+  grid-template-columns: 1fr 80px 1fr;
+  gap: 0 30px;
+  margin-bottom: 60px;
+  align-items: center;
+}
+.process-step:nth-child(even) .step-content { grid-column: 3; }
+.process-step:nth-child(even) .step-center { grid-column: 2; grid-row: 1; }
+.process-step:nth-child(even) .step-empty { grid-column: 1; grid-row: 1; }
+.step-content {
+  background: var(--dark3);
+  border: 1px solid rgba(201,168,76,0.15);
+  padding: 32px;
+  position: relative;
+  transition: all 0.4s;
+}
+.step-content:hover {
+  border-color: rgba(201,168,76,0.4);
+  transform: scale(1.02);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.step-content::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 40px; height: 2px;
+  background: var(--gold);
+}
+.step-num-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.step-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+.step-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: var(--white-dim);
+  line-height: 1.6;
+}
+.step-center {
+  display: flex; align-items: center; justify-content: center;
+}
+.step-circle {
+  width: 48px; height: 48px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  background: var(--dark2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--gold);
+  box-shadow: 0 0 20px rgba(201,168,76,0.3);
+  animation: circlePulse 2s ease-in-out infinite;
+  position: relative; z-index: 1;
+}
+@keyframes circlePulse {
+  0%,100% { box-shadow: 0 0 10px rgba(201,168,76,0.2); }
+  50% { box-shadow: 0 0 30px rgba(201,168,76,0.5); }
+}
+.step-empty {}
+
+/* ── GENRES / PORTFOLIO ── */
+#portfolio {
+  padding: 120px 6vw;
+  background: var(--black);
+}
+.portfolio-header { text-align: center; margin-bottom: 80px; }
+.books-showcase {
+  max-width: 1200px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  background: rgba(201,168,76,0.08);
+}
+.book-card {
+  position: relative;
+  aspect-ratio: 2/3;
+  overflow: hidden;
+  cursor: none;
+  background: var(--dark3);
+}
+.book-cover {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 30px 20px;
+  transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.book-card:hover .book-cover { transform: scale(1.05); }
+.book-genre-bg {
+  position: absolute; inset: 0;
+  opacity: 0.15;
+  transition: opacity 0.4s;
+}
+.book-card:hover .book-genre-bg { opacity: 0.25; }
+.book-icon { font-size: 2.5rem; margin-bottom: 16px; position: relative; z-index: 1; }
+.book-genre {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--white);
+  text-align: center;
+  position: relative; z-index: 1;
+  margin-bottom: 8px;
+}
+.book-subgenre {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--white-dim);
+  text-align: center;
+  position: relative; z-index: 1;
+}
+.book-overlay {
+  position: absolute; inset: 0;
+  background: rgba(6,6,8,0.9);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.book-card:hover .book-overlay { opacity: 1; }
+.book-overlay-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 12px;
+  letter-spacing: 0.1em;
+}
+.book-overlay-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--white-dim);
+  text-align: center;
+  line-height: 1.5;
+}
+.book-card::after {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+.book-card:hover::after { transform: scaleX(1); }
+
+/* ── TESTIMONIALS ── */
+#testimonials {
+  padding: 120px 6vw;
+  background: var(--dark);
+}
+.testimonials-header { text-align: center; margin-bottom: 80px; }
+.testi-track-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+  position: relative;
+}
+.testi-track-wrap::before,
+.testi-track-wrap::after {
+  content: '';
+  position: absolute; top: 0; bottom: 0;
+  width: 100px; z-index: 1;
+}
+.testi-track-wrap::before { left: 0; background: linear-gradient(90deg, var(--dark), transparent); }
+.testi-track-wrap::after { right: 0; background: linear-gradient(270deg, var(--dark), transparent); }
+.testi-track {
+  display: flex; gap: 24px;
+  animation: scrollLeft 30s linear infinite;
+  width: max-content;
+}
+.testi-track:hover { animation-play-state: paused; }
+@keyframes scrollLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.testi-card {
+  width: 380px;
+  flex-shrink: 0;
+  background: var(--dark2);
+  border: 1px solid rgba(201,168,76,0.15);
+  padding: 36px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s;
+}
+.testi-card:hover {
+  border-color: rgba(201,168,76,0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.testi-card::before {
+  content: '\201C';
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 8rem;
+  line-height: 0;
+  color: rgba(201,168,76,0.08);
+  position: absolute; top: 50px; left: 20px;
+}
+.testi-stars {
+  color: var(--gold);
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+}
+.testi-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--white-dim);
+  line-height: 1.7;
+  margin-bottom: 24px;
+  position: relative; z-index: 1;
+}
+.testi-author {
+  display: flex; align-items: center; gap: 14px;
+}
+.testi-avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--black);
+  flex-shrink: 0;
+}
+.testi-name {
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+.testi-role {
+  font-size: 0.65rem;
+  color: var(--white-dim);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  margin-top: 2px;
+}
+
+/* ── WHY CHOOSE ── */
+#why {
+  padding: 120px 6vw;
+  background: var(--dark2);
+}
+.why-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.why-content {}
+.why-features {
+  margin-top: 50px;
+  display: flex; flex-direction: column; gap: 24px;
+}
+.why-feature {
+  display: flex; gap: 20px; align-items: flex-start;
+  padding: 24px;
+  background: rgba(201,168,76,0.04);
+  border-left: 2px solid rgba(201,168,76,0.2);
+  transition: all 0.4s;
+  cursor: none;
+}
+.why-feature:hover {
+  background: rgba(201,168,76,0.08);
+  border-left-color: var(--gold);
+  transform: translateX(6px);
+}
+.why-feature-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.why-feature-text h4 {
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  color: var(--gold);
+  margin-bottom: 6px;
+  letter-spacing: 0.05em;
+}
+.why-feature-text p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  color: var(--white-dim);
+  line-height: 1.6;
+}
+.why-visual {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.why-orb {
+  width: 350px; height: 350px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(201,168,76,0.15), transparent 60%);
+  border: 1px solid rgba(201,168,76,0.1);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  animation: orbFloat 8s ease-in-out infinite;
+}
+@keyframes orbFloat {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-15px) rotate(3deg); }
+  66% { transform: translateY(8px) rotate(-2deg); }
+}
+.why-orb::before {
+  content: '';
+  position: absolute; inset: -20px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.06);
+  animation: orbRing 6s linear infinite;
+}
+@keyframes orbRing { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+.why-orb::after {
+  content: '';
+  position: absolute; inset: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.08);
+  animation: orbRing 10s linear infinite reverse;
+}
+.why-center-text {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  color: var(--gold);
+  text-align: center;
+  letter-spacing: 0.15em;
+  line-height: 1.8;
+  position: relative; z-index: 1;
+}
+.why-center-text .big {
+  display: block;
+  font-size: 3rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.orbit-item {
+  position: absolute;
+  width: 70px; height: 70px;
+  border-radius: 50%;
+  background: var(--dark3);
+  border: 1px solid rgba(201,168,76,0.25);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  font-size: 1rem;
+  cursor: none;
+  transition: all 0.3s;
+}
+.orbit-item:hover { border-color: var(--gold); background: rgba(201,168,76,0.1); transform: scale(1.15); }
+.orbit-item span { font-size: 0.4rem; color: var(--gold); font-weight: 600; letter-spacing: 0.05em; margin-top: 2px; }
+.orbit-1 { top: 0; left: 50%; transform: translate(-50%, -50%); animation: orbit1 8s linear infinite; }
+.orbit-2 { bottom: 0; left: 50%; transform: translate(-50%, 50%); animation: orbit1 8s linear infinite reverse; }
+.orbit-3 { left: 0; top: 50%; transform: translate(-50%, -50%); animation: orbit2 8s linear infinite; }
+.orbit-4 { right: 0; top: 50%; transform: translate(50%, -50%); animation: orbit2 8s linear infinite reverse; }
+
+/* ── CONTACT ── */
+#contact {
+  padding: 120px 6vw;
+  background: var(--black);
+  position: relative;
+}
+.contact-bg-text {
+  position: absolute; bottom: -40px; left: 50%; transform: translateX(-50%);
+  font-family: 'Cinzel', serif;
+  font-size: clamp(4rem, 15vw, 12rem);
+  font-weight: 900;
+  color: rgba(201,168,76,0.03);
+  white-space: nowrap;
+  pointer-events: none;
+  letter-spacing: 0.1em;
+}
+.contact-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+}
+.contact-info-panel {}
+.contact-info-panel .section-desc { margin-bottom: 50px; }
+.contact-methods {
+  display: flex; flex-direction: column; gap: 16px;
+  margin-top: 40px;
+}
+.contact-method {
+  display: flex; align-items: center; gap: 20px;
+  padding: 20px 24px;
+  background: var(--dark2);
+  border: 1px solid rgba(201,168,76,0.1);
+  text-decoration: none;
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.contact-method::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 0;
+  background: rgba(201,168,76,0.07);
+  transition: width 0.4s;
+}
+.contact-method:hover { border-color: rgba(201,168,76,0.4); transform: translateX(6px); }
+.contact-method:hover::before { width: 100%; }
+.contact-method-icon {
+  width: 44px; height: 44px;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  transition: all 0.3s;
+  position: relative; z-index: 1;
+}
+.contact-method:hover .contact-method-icon {
+  background: rgba(201,168,76,0.2);
+  border-color: var(--gold);
+}
+.contact-method-text { position: relative; z-index: 1; }
+.contact-method-label {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 3px;
+}
+.contact-method-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  color: var(--white-dim);
+}
+/* Form */
+.contact-form-panel {}
+.contact-form {
+  display: flex; flex-direction: column; gap: 20px;
+}
+.form-group {
+  position: relative;
+}
+.form-group label {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 10px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: var(--dark2);
+  border: 1px solid rgba(201,168,76,0.15);
+  color: var(--white);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  padding: 14px 18px;
+  outline: none;
+  transition: all 0.3s;
+  -webkit-appearance: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.04);
+  box-shadow: 0 0 20px rgba(201,168,76,0.1);
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(245,240,232,0.2);
+  font-style: italic;
+}
+.form-group select option { background: var(--dark2); }
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-line {
+  position: absolute; bottom: 0; left: 0;
+  height: 1px; width: 0;
+  background: var(--gold);
+  transition: width 0.4s ease;
+}
+.form-group:focus-within .form-line { width: 100%; }
+.btn-submit {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  padding: 18px 40px;
+  border: none;
+  cursor: none;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s;
+  width: 100%;
+  font-weight: 600;
+  margin-top: 10px;
+}
+.btn-submit::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(255,255,255,0.15);
+  transform: translateX(-100%) skewX(-20deg);
+  transition: transform 0.5s ease;
+}
+.btn-submit:hover::after { transform: translateX(200%) skewX(-20deg); }
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(201,168,76,0.3); }
+#form-success {
+  display: none;
+  text-align: center;
+  padding: 30px;
+  background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.3);
+  margin-top: 16px;
+}
+#form-success p {
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark2);
+  border-top: 1px solid rgba(201,168,76,0.15);
+  padding: 60px 6vw 36px;
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 24px;
+}
+.footer-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 1.2rem;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+}
+.footer-logo small {
+  display: block;
+  font-size: 0.55rem;
+  letter-spacing: 0.4em;
+  color: var(--white-dim);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+.footer-links {
+  display: flex; gap: 28px; list-style: none; flex-wrap: wrap;
+}
+.footer-links a {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--white-dim);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-copy {
+  font-size: 0.65rem;
+  color: rgba(245,240,232,0.25);
+  letter-spacing: 0.1em;
+  text-align: center;
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(201,168,76,0.08);
+  max-width: 1200px;
+  margin-left: auto; margin-right: auto;
+}
+
+/* ── CTA BAND ── */
+#cta-band {
+  padding: 80px 6vw;
+  background: linear-gradient(135deg, var(--dark), var(--dark2), var(--dark3));
+  border-top: 1px solid rgba(201,168,76,0.15);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+#cta-band::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 100% at 50% 50%, rgba(201,168,76,0.05), transparent);
+  animation: radialPulse 5s ease-in-out infinite;
+}
+.cta-eyebrow {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.cta-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+.cta-title em {
+  font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--gold);
+}
+.cta-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--white-dim);
+  margin-bottom: 40px;
+  max-width: 500px;
+  margin-left: auto; margin-right: auto;
+}
+.cta-btns {
+  display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+}
+
+/* ── MOBILE NAV TOGGLE ── */
+.nav-toggle { display: none; background: none; border: none; cursor: none; }
+.nav-toggle span {
+  display: block; width: 24px; height: 1px;
+  background: var(--gold); margin: 5px 0;
+  transition: all 0.3s;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-inner { grid-template-columns: 1fr; gap: 40px; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .books-showcase { grid-template-columns: repeat(2, 1fr); }
+  .why-inner { grid-template-columns: 1fr; gap: 60px; }
+  .contact-inner { grid-template-columns: 1fr; gap: 60px; }
+}
+@media (max-width: 768px) {
+  .nav-links, .nav-cta { display: none; }
+  .nav-toggle { display: block; }
+  .process-step { grid-template-columns: 1fr; }
+  .process-line { display: none; }
+  .step-center, .step-empty { display: none; }
+  .step-content { grid-column: 1 !important; grid-row: auto !important; }
+  .services-grid { grid-template-columns: 1fr; }
+  .books-showcase { grid-template-columns: repeat(2, 1fr); }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat-item::after { display: none; }
+  .why-orb { width: 260px; height: 260px; }
+  body { cursor: auto; }
+  #cursor, #cursor-ring { display: none; }
+}
+@media (max-width: 480px) {
+  .books-showcase { grid-template-columns: 1fr; }
+  .hero-title { font-size: 3rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-text">ELITE BOOK MARKETING</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+<!-- PARTICLES -->
+<canvas id="particleCanvas"></canvas>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo">DANIEL</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#portfolio">Genres</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta"><span>Get Started</span></a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ①  HERO -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-radial"></div>
+  <div class="hero-line-top"></div>
+  <div style="position:relative;z-index:2;text-align:center;">
+    <p class="hero-eyebrow">Elite Book Marketing & Ghostwriting</p>
+    <h1 class="hero-title">
+      <span class="line1">DANIEL</span>
+      <span class="line2">Where Stories Become Bestsellers</span>
+    </h1>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">Premium ghostwriting, strategic book marketing, and author brand development — crafted to captivate readers and dominate shelves.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">Explore Services</a>
+      <a href="#contact" class="btn-secondary">Work With Me</a>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ②  STATS -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-number" data-target="150">0</div>
+      <div class="stat-label">Books Ghostwritten</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.1s">
+      <div class="stat-number" data-target="98">0</div>
+      <div class="stat-label">% Client Satisfaction</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.2s">
+      <div class="stat-number" data-target="5">0</div>
+      <div class="stat-label">Years of Mastery</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.3s">
+      <div class="stat-number" data-target="40">0</div>
+      <div class="stat-label">Bestseller Campaigns</div>
+    </div>
+  </div>
+</section>
+
+<!-- ③  ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-visual reveal-left">
+      <div class="about-frame">
+        <div class="about-monogram">D</div>
+        <div class="about-badge">
+          <span>ELITE ★ MARKETING ★ ELITE ★</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-content reveal-right">
+      <p class="section-label">About Daniel</p>
+      <h2 class="section-title">The <span class="gold">Author's</span><br>Secret Weapon</h2>
+      <p class="about-text">
+        I'm <strong>Daniel</strong> — a premium ghostwriter and book marketing strategist who transforms your ideas into <strong>polished, published masterpieces</strong>. Whether you're a first-time author or a seasoned publisher, I bring your story to life with literary precision and market-savvy strategy.
+      </p>
+      <p class="about-text">
+        My specialty lies in <strong>Romance and Young Adult fiction</strong> — genres where emotional depth, compelling characters, and breathtaking pacing aren't optional. They're everything. I write stories that readers devour in a single sitting and recommend to everyone they know.
+      </p>
+      <p class="about-text">
+        Beyond the page, I execute <strong>full-spectrum book marketing</strong> — from cover positioning and Amazon SEO to launch campaigns that create buzz before the first copy is even sold.
+      </p>
+      <div class="about-tags">
+        <span class="tag">Romance Fiction</span>
+        <span class="tag">Young Adult</span>
+        <span class="tag">Fantasy & Paranormal</span>
+        <span class="tag">Dystopian</span>
+        <span class="tag">Contemporary</span>
+        <span class="tag">Book Marketing</span>
+        <span class="tag">Launch Strategy</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ④  SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <p class="section-label" style="justify-content:center">What I Offer</p>
+    <h2 class="section-title">Premium <span class="gold">Services</span></h2>
+    <p class="section-desc" style="margin:0 auto">Every service is tailored, precise, and designed to give your book the market presence it deserves.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal" style="transition-delay:0.05s">
+      <div class="service-num">01</div>
+      <div class="service-icon">✍️</div>
+      <h3 class="service-title">Ghostwriting</h3>
+      <p class="service-desc">Your vision, my words. Full-length novels crafted with your voice, your story, your name on the cover.</p>
+      <ul class="service-list">
+        <li>Romance Novels (Short & Full-Length)</li>
+        <li>Young Adult Fiction</li>
+        <li>Fantasy & Paranormal</li>
+        <li>Dystopian & Sci-Fi</li>
+        <li>Contemporary & Thriller</li>
+      </ul>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.1s">
+      <div class="service-num">02</div>
+      <div class="service-icon">📣</div>
+      <h3 class="service-title">Book Marketing</h3>
+      <p class="service-desc">Strategic campaigns that create demand, drive sales, and build a loyal readership around your brand.</p>
+      <ul class="service-list">
+        <li>Amazon & Kindle Optimization</li>
+        <li>Social Media Launch Campaigns</li>
+        <li>ARC (Advanced Review Copy) Strategy</li>
+        <li>Promotional Copywriting</li>
+        <li>Reader Targeting & Ads</li>
+      </ul>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.15s">
+      <div class="service-num">03</div>
+      <div class="service-icon">🎯</div>
+      <h3 class="service-title">Launch Strategy</h3>
+      <p class="service-desc">A full pre-launch, launch-day, and post-launch roadmap engineered for maximum visibility and sales impact.</p>
+      <ul class="service-list">
+        <li>Cover Reveal Campaigns</li>
+        <li>Pre-Order Strategy</li>
+        <li>Launch Day Countdown</li>
+        <li>Review Generation Plan</li>
+        <li>Post-Launch Momentum</li>
+      </ul>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.2s">
+      <div class="service-num">04</div>
+      <div class="service-icon">🖊️</div>
+      <h3 class="service-title">Editing & Refinement</h3>
+      <p class="service-desc">Manuscript editing, developmental feedback, and line-by-line polish that turns a draft into a masterpiece.</p>
+      <ul class="service-list">
+        <li>Developmental Editing</li>
+        <li>Line Editing</li>
+        <li>Proofreading</li>
+        <li>Plot Restructuring</li>
+        <li>Dialogue Enhancement</li>
+      </ul>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.25s">
+      <div class="service-num">05</div>
+      <div class="service-icon">🌐</div>
+      <h3 class="service-title">Author Branding</h3>
+      <p class="service-desc">Build an unforgettable author presence that makes readers follow you across every book you publish.</p>
+      <ul class="service-list">
+        <li>Author Bio & Press Kit</li>
+        <li>Series Branding</li>
+        <li>Blurb & Back-Cover Copy</li>
+        <li>Author Platform Strategy</li>
+        <li>Newsletter Setup</li>
+      </ul>
+    </div>
+    <div class="service-card reveal" style="transition-delay:0.3s">
+      <div class="service-num">06</div>
+      <div class="service-icon">📦</div>
+      <h3 class="service-title">Full Package</h3>
+      <p class="service-desc">Ghostwriting + marketing + launch strategy bundled into one seamless, white-glove experience — from concept to bestseller.</p>
+      <ul class="service-list">
+        <li>Concept Development</li>
+        <li>Full Manuscript</li>
+        <li>Marketing Copy</li>
+        <li>Launch Campaign</li>
+        <li>Post-Launch Support</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ⑤  PROCESS -->
+<section id="process">
+  <div class="process-inner">
+    <div class="process-header reveal">
+      <p class="section-label" style="justify-content:center">How It Works</p>
+      <h2 class="section-title">The <span class="gold">Elite</span> Process</h2>
+      <p class="section-desc" style="margin:0 auto">Five seamless steps from your first message to your finished masterpiece — with you in control at every stage.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-line"></div>
+
+      <div class="process-step">
+        <div class="step-content reveal-left">
+          <div class="step-num-label">Step 01</div>
+          <h3 class="step-title">Discovery Call</h3>
+          <p class="step-desc">We discuss your vision, genre, target audience, timeline, and goals. Every great book begins with a great conversation.</p>
+        </div>
+        <div class="step-center"><div class="step-circle">01</div></div>
+        <div class="step-empty"></div>
+      </div>
+
+      <div class="process-step">
+        <div class="step-empty"></div>
+        <div class="step-center"><div class="step-circle">02</div></div>
+        <div class="step-content reveal-right">
+          <div class="step-num-label">Step 02</div>
+          <h3 class="step-title">Custom Proposal</h3>
+          <p class="step-desc">I deliver a tailored proposal with scope, pricing, milestones, and a sample scene so you know exactly what you're getting.</p>
+        </div>
+      </div>
+
+      <div class="process-step">
+        <div class="step-content reveal-left">
+          <div class="step-num-label">Step 03</div>
+          <h3 class="step-title">Writing & Creation</h3>
+          <p class="step-desc">With your approval, I begin crafting — delivering chapters in milestone batches so you can review, suggest, and shape the story.</p>
+        </div>
+        <div class="step-center"><div class="step-circle">03</div></div>
+        <div class="step-empty"></div>
+      </div>
+
+      <div class="process-step">
+        <div class="step-empty"></div>
+        <div class="step-center"><div class="step-circle">04</div></div>
+        <div class="step-content reveal-right">
+          <div class="step-num-label">Step 04</div>
+          <h3 class="step-title">Revisions & Polish</h3>
+          <p class="step-desc">Unlimited revisions until every sentence shines. Editing, proofreading, and final polish included before delivery.</p>
+        </div>
+      </div>
+
+      <div class="process-step">
+        <div class="step-content reveal-left">
+          <div class="step-num-label">Step 05</div>
+          <h3 class="step-title">Launch & Market</h3>
+          <p class="step-desc">Your book launches with a fully executed marketing strategy. I stay with you post-launch to keep momentum building.</p>
+        </div>
+        <div class="step-center"><div class="step-circle">05</div></div>
+        <div class="step-empty"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑥  PORTFOLIO / GENRES -->
+<section id="portfolio">
+  <div class="portfolio-header reveal">
+    <p class="section-label" style="justify-content:center">Specializations</p>
+    <h2 class="section-title">Genres I <span class="gold">Master</span></h2>
+    <p class="section-desc" style="margin:0 auto">Deep expertise across the most beloved fiction genres — every trope, every beat, every emotional arc.</p>
+  </div>
+  <div class="books-showcase">
+    <div class="book-card reveal" style="transition-delay:0.05s">
+      <div class="book-cover">
+        <div class="book-genre-bg" style="background:linear-gradient(135deg,#ff6b9d,#c84b77)"></div>
+        <div class="book-icon">💕</div>
+        <div class="book-genre">Romance</div>
+        <div class="book-subgenre">Steamy & Sweet</div>
+      </div>
+      <div class="book-overlay">
+        <div class="book-overlay-title">Romance Fiction</div>
+        <div class="book-overlay-desc">From slow-burn forbidden love to second-chance romances — every heartbeat choreographed perfectly.</div>
+      </div>
+    </div>
+    <div class="book-card reveal" style="transition-delay:0.1s">
+      <div class="book-cover">
+        <div class="book-genre-bg" style="background:linear-gradient(135deg,#7b2ff7,#4a00e0)"></div>
+        <div class="book-icon">🧙</div>
+        <div class="book-genre">Fantasy & Paranormal</div>
+        <div class="book-subgenre">YA & Adult</div>
+      </div>
+      <div class="book-overlay">
+        <div class="book-overlay-title">Fantasy & Paranormal</div>
+        <div class="book-overlay-desc">Otherworldly realms, magical systems, vampires, witches, and chosen ones who change everything.</div>
+      </div>
+    </div>
+    <div class="book-card reveal" style="transition-delay:0.15s">
+      <div class="book-cover">
+        <div class="book-genre-bg" style="background:linear-gradient(135deg,#00b4d8,#0077b6)"></div>
+        <div class="book-icon">🚀</div>
+        <div class="book-genre">Dystopian & Sci-Fi</div>
+        <div class="book-subgenre">YA Powerhouses</div>
+      </div>
+      <div class="book-overlay">
+        <div class="book-overlay-title">Dystopian & Sci-Fi</div>
+        <div class="book-overlay-desc">Broken societies, rebel heroes, and futures that mirror our present in the most chilling ways.</div>
+      </div>
+    </div>
+    <div class="book-card reveal" style="transition-delay:0.2s">
+      <div class="book-cover">
+        <div class="book-genre-bg" style="background:linear-gradient(135deg,#f77f00,#d62828)"></div>
+        <div class="book-icon">🗡️</div>
+        <div class="book-genre">Thriller & Mystery</div>
+        <div class="book-subgenre">Page-Turning Suspense</div>
+      </div>
+      <div class="book-overlay">
+        <div class="book-overlay-title">Thriller & Mystery</div>
+        <div class="book-overlay-desc">Twists you never see coming, unreliable narrators, and endings that leave readers breathless.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑦  TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-header reveal">
+    <p class="section-label" style="justify-content:center">Client Stories</p>
+    <h2 class="section-title">Words From <span class="gold">Happy Authors</span></h2>
+  </div>
+  <div class="testi-track-wrap">
+    <div class="testi-track" id="testiTrack">
+      <!-- Cards duplicated for infinite loop -->
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Daniel delivered a romance novel that genuinely felt like it came from my heart. The emotional depth, the slow burn, the chemistry — absolutely everything I imagined and more."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div>
+            <div class="testi-name">Amelia R.</div>
+            <div class="testi-role">Self-Published Author • Romance</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The launch strategy Daniel crafted for my YA fantasy trilogy was extraordinary. Pre-orders exceeded 300 copies before the book even dropped. Absolute professional."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">K</div>
+          <div>
+            <div class="testi-name">Kofi M.</div>
+            <div class="testi-role">Indie Author • YA Fantasy</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I came with a rough concept and Daniel turned it into a 90,000-word dystopian masterpiece. The pacing, the world-building, the protagonist's arc — it's everything I dreamed."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <div>
+            <div class="testi-name">Saoirse T.</div>
+            <div class="testi-role">First-Time Author • Dystopian</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"My thriller had been sitting unfinished for two years. Daniel took it from half-done to polished bestseller in 6 weeks. The editing was impeccable. Highly recommend."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">J</div>
+          <div>
+            <div class="testi-name">James O.</div>
+            <div class="testi-role">Author • Thriller & Suspense</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The marketing copy Daniel wrote for my paranormal romance series literally gave me chills. My Amazon click-through rate tripled. This person understands readers on a deep level."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">L</div>
+          <div>
+            <div class="testi-name">Lyra N.</div>
+            <div class="testi-role">Series Author • Paranormal Romance</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Working with Daniel felt effortless. Communication was flawless, delivery was ahead of schedule, and the end result was a book I'm genuinely proud to put my name on."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">P</div>
+          <div>
+            <div class="testi-name">Priya V.</div>
+            <div class="testi-role">Contemporary Romance Author</div>
+          </div>
+        </div>
+      </div>
+      <!-- Duplicate for loop -->
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Daniel delivered a romance novel that genuinely felt like it came from my heart. The emotional depth, the slow burn, the chemistry — absolutely everything I imagined and more."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div>
+            <div class="testi-name">Amelia R.</div>
+            <div class="testi-role">Self-Published Author • Romance</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The launch strategy Daniel crafted for my YA fantasy trilogy was extraordinary. Pre-orders exceeded 300 copies before the book even dropped. Absolute professional."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">K</div>
+          <div>
+            <div class="testi-name">Kofi M.</div>
+            <div class="testi-role">Indie Author • YA Fantasy</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I came with a rough concept and Daniel turned it into a 90,000-word dystopian masterpiece. The pacing, the world-building, the protagonist's arc — it's everything I dreamed."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <div>
+            <div class="testi-name">Saoirse T.</div>
+            <div class="testi-role">First-Time Author • Dystopian</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"My thriller had been sitting unfinished for two years. Daniel took it from half-done to polished bestseller in 6 weeks. The editing was impeccable. Highly recommend."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">J</div>
+          <div>
+            <div class="testi-name">James O.</div>
+            <div class="testi-role">Author • Thriller & Suspense</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The marketing copy Daniel wrote for my paranormal romance series literally gave me chills. My Amazon click-through rate tripled. This person understands readers on a deep level."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">L</div>
+          <div>
+            <div class="testi-name">Lyra N.</div>
+            <div class="testi-role">Series Author • Paranormal Romance</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Working with Daniel felt effortless. Communication was flawless, delivery was ahead of schedule, and the end result was a book I'm genuinely proud to put my name on."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">P</div>
+          <div>
+            <div class="testi-name">Priya V.</div>
+            <div class="testi-role">Contemporary Romance Author</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑧  WHY CHOOSE -->
+<section id="why">
+  <div class="why-inner">
+    <div class="why-content reveal-left">
+      <p class="section-label">Why Elite</p>
+      <h2 class="section-title">Why Authors <span class="gold">Choose</span> Daniel</h2>
+      <p class="section-desc">Not every ghostwriter understands the market. Not every marketer can write. I am the rare exception.</p>
+      <div class="why-features">
+        <div class="why-feature">
+          <div class="why-feature-icon">🔒</div>
+          <div class="why-feature-text">
+            <h4>100% Confidentiality</h4>
+            <p>Your project, your name, your secret. Every engagement is protected by strict NDAs and professional discretion.</p>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div class="why-feature-icon">⚡</div>
+          <div class="why-feature-text">
+            <h4>Fast, Reliable Delivery</h4>
+            <p>Milestones met, deadlines honoured. I work with urgency and precision so your publishing calendar stays on track.</p>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div class="why-feature-icon">🎭</div>
+          <div class="why-feature-text">
+            <h4>Authentic Voice Matching</h4>
+            <p>Your readers should never know I existed. I write in your voice — your personality, your quirks, your style — seamlessly.</p>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div class="why-feature-icon">📈</div>
+          <div class="why-feature-text">
+            <h4>Market-Driven Strategy</h4>
+            <p>Every creative decision is backed by what's currently selling. Beautiful writing that also sells is the only standard I accept.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual reveal-right">
+      <div class="why-orb">
+        <div class="why-center-text">
+          <span class="big">★</span>
+          ELITE<br>QUALITY
+        </div>
+        <div class="orbit-item orbit-1">✍️<span>Write</span></div>
+        <div class="orbit-item orbit-2">📣<span>Market</span></div>
+        <div class="orbit-item orbit-3">🎯<span>Target</span></div>
+        <div class="orbit-item orbit-4">📈<span>Grow</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section id="cta-band">
+  <p class="cta-eyebrow reveal">Your Story Awaits</p>
+  <h2 class="cta-title reveal">Ready to Become a <em>Bestseller?</em></h2>
+  <p class="cta-sub reveal">Let's turn your idea into the book your readers have been waiting for.</p>
+  <div class="cta-btns reveal">
+    <a href="#contact" class="btn-primary">Start Your Project</a>
+    <a href="https://wa.me/2349065249644" target="_blank" rel="noopener" class="btn-secondary">WhatsApp Me Now</a>
+  </div>
+</section>
+
+<!-- ⑨  CONTACT -->
+<section id="contact">
+  <div class="contact-bg-text">CONTACT</div>
+  <div class="contact-inner">
+    <div class="contact-info-panel reveal-left">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title">Let's Build<br><span class="gold">Something</span><br>Remarkable</h2>
+      <p class="section-desc">Ready to start? Have a question? Just want to say hello? I'd love to hear from you. Reach out through any of the channels below — I typically respond within 24 hours.</p>
+
+      <div class="contact-methods">
+        <a href="mailto:azizahdaniel328@gmail.com" class="contact-method">
+          <div class="contact-method-icon">✉️</div>
+          <div class="contact-method-text">
+            <div class="contact-method-label">Email</div>
+            <div class="contact-method-value">azizahdaniel328@gmail.com</div>
+          </div>
+        </a>
+        <a href="https://wa.me/2349065249644" target="_blank" rel="noopener" class="contact-method">
+          <div class="contact-method-icon">💬</div>
+          <div class="contact-method-text">
+            <div class="contact-method-label">WhatsApp</div>
+            <div class="contact-method-value">Chat on WhatsApp →</div>
+          </div>
+        </a>
+        <a href="tel:+2349065249644" class="contact-method">
+          <div class="contact-method-icon">📞</div>
+          <div class="contact-method-text">
+            <div class="contact-method-label">Phone</div>
+            <div class="contact-method-value">09065249644</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-form-panel reveal-right">
+      <form class="contact-form" id="contactForm">
+        <div class="form-group">
+          <label for="fname">Your Name</label>
+          <input type="text" id="fname" name="name" placeholder="Your full name" required>
+          <div class="form-line"></div>
+        </div>
+        <div class="form-group">
+          <label for="femail">Email Address</label>
+          <input type="email" id="femail" name="email" placeholder="your@email.com" required>
+          <div class="form-line"></div>
+        </div>
+        <div class="form-group">
+          <label for="fservice">Service Needed</label>
+          <select id="fservice" name="service" required>
+            <option value="" disabled selected>Select a service…</option>
+            <option value="Ghostwriting">Ghostwriting</option>
+            <option value="Book Marketing">Book Marketing</option>
+            <option value="Launch Strategy">Launch Strategy</option>
+            <option value="Editing & Refinement">Editing & Refinement</option>
+            <option value="Author Branding">Author Branding</option>
+            <option value="Full Package">Full Package</option>
+            <option value="Other">Other / Not Sure</option>
+          </select>
+          <div class="form-line"></div>
+        </div>
+        <div class="form-group">
+          <label for="fmsg">Tell Me About Your Project</label>
+          <textarea id="fmsg" name="message" placeholder="Share your idea, genre, word count, timeline, or any details…" required></textarea>
+          <div class="form-line"></div>
+        </div>
+        <button type="submit" class="btn-submit">Send Message →</button>
+      </form>
+      <div id="form-success">
+        <p>✦ Message Sent — I'll be in touch shortly! ✦</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      DANIEL
+      <small>Elite Book Marketing</small>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#portfolio">Genres</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+  <div class="footer-copy">
+    © 2025 Daniel | Elite Book Marketing. All rights reserved. &nbsp;·&nbsp; Crafting Bestsellers, One Story at a Time.
+  </div>
+</footer>
+
+<script>
+/* ── LOADER ── */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hide');
+  }, 2200);
+});
+
+/* ── CURSOR ── */
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cur.style.left = mx + 'px';
+  cur.style.top = my + 'px';
+});
+
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a, button, .service-card, .book-card, .why-feature, .contact-method').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cur.style.width = '20px';
+    cur.style.height = '20px';
+    ring.style.width = '60px';
+    ring.style.height = '60px';
+    ring.style.borderColor = 'rgba(201,168,76,0.8)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cur.style.width = '12px';
+    cur.style.height = '12px';
+    ring.style.width = '40px';
+    ring.style.height = '40px';
+    ring.style.borderColor = 'rgba(201,168,76,0.5)';
+  });
+});
+
+/* ── PARTICLES ── */
+const canvas = document.getElementById('particleCanvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.size = Math.random() * 1.5 + 0.3;
+    this.speedX = (Math.random() - 0.5) * 0.3;
+    this.speedY = (Math.random() - 0.5) * 0.3;
+    this.opacity = Math.random() * 0.5 + 0.1;
+    this.gold = Math.random() > 0.7;
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = this.gold
+      ? `rgba(201,168,76,${this.opacity})`
+      : `rgba(245,240,232,${this.opacity * 0.3})`;
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+function animateParticles() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+/* ── NAV SCROLL ── */
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('mainNav');
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ── REVEAL ON SCROLL ── */
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => io.observe(el));
+
+/* ── COUNTER ANIMATION ── */
+function animateCounter(el, target) {
+  let start = 0;
+  const dur = 2000;
+  const step = (timestamp) => {
+    if (!start) start = timestamp;
+    const progress = Math.min((timestamp - start) / dur, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target) + (target === 98 ? '%' : target === 5 ? '+' : '+');
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+const statNums = document.querySelectorAll('.stat-number');
+const statsIo = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const t = parseInt(e.target.dataset.target);
+      animateCounter(e.target, t);
+      statsIo.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+statNums.forEach(el => statsIo.observe(el));
+
+/* ── CONTACT FORM ── */
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = this.name.value.trim();
+  const email = this.email.value.trim();
+  const service = this.service.value;
+  const message = this.message.value.trim();
+
+  const subject = encodeURIComponent(`[Elite Book Marketing] New Enquiry from ${name} — ${service}`);
+  const body = encodeURIComponent(
+    `New message from your portfolio website:\n\n` +
+    `Name: ${name}\n` +
+    `Email: ${email}\n` +
+    `Service: ${service}\n\n` +
+    `Message:\n${message}\n\n` +
+    `--- Sent via Elite Book Marketing Website ---`
+  );
+
+  window.location.href = `mailto:azizahdaniel328@gmail.com?subject=${subject}&body=${body}`;
+
+  document.getElementById('form-success').style.display = 'block';
+  this.reset();
+  setTimeout(() => {
+    document.getElementById('form-success').style.display = 'none';
+  }, 6000);
+});
+
+/* ── PARALLAX HERO ── */
+window.addEventListener('scroll', () => {
+  const hero = document.getElementById('hero');
+  const s = window.scrollY;
+  const grid = hero.querySelector('.hero-bg-grid');
+  const radial = hero.querySelector('.hero-radial');
+  if (grid) grid.style.transform = `translateY(${s * 0.3}px)`;
+  if (radial) radial.style.transform = `translateY(${s * 0.15}px)`;
+});
+
+/* ── MAGNETIC BUTTONS ── */
+document.querySelectorAll('.btn-primary, .btn-secondary, .btn-submit, .nav-cta').forEach(btn => {
+  btn.addEventListener('mousemove', function(e) {
+    const r = this.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    const dx = (e.clientX - cx) * 0.3;
+    const dy = (e.clientY - cy) * 0.3;
+    this.style.transform = `translate(${dx}px, ${dy}px)`;
+  });
+  btn.addEventListener('mouseleave', function() {
+    this.style.transform = '';
+  });
+});
+
+/* ── TILT CARDS ── */
+document.querySelectorAll('.service-card, .testi-card').forEach(card => {
+  card.addEventListener('mousemove', function(e) {
+    const r = this.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    this.style.transform = `perspective(600px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+  });
+  card.addEventListener('mouseleave', function() {
+    this.style.transform = '';
+  });
+});
+
+/* ── MOBILE NAV ── */
+document.getElementById('navToggle').addEventListener('click', function() {
+  const links = document.querySelector('.nav-links');
+  const cta = document.querySelector('.nav-cta');
+  if (links) {
+    const open = links.style.display === 'flex';
+    links.style.cssText = open ? '' : 'display:flex;flex-direction:column;position:fixed;top:70px;left:0;right:0;background:rgba(6,6,8,0.97);padding:24px 6vw;gap:20px;border-bottom:1px solid rgba(201,168,76,0.2);z-index:999;backdrop-filter:blur(20px);';
+    if (cta) cta.style.display = open ? '' : 'none';
+  }
+});
+</script>
+</body>
+</html>
